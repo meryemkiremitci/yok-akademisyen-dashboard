@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akademisyen cinsiyet dağılımı</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <div class="kap">
+    <header>
+      <h1>Akademisyen cinsiyet dağılımı</h1>
+      <p class="ikincil">Bir üniversite seçin; unvana ve fakülteye göre kadın/erkek dağılımını görün.</p>
+    </header>
+
+    <!-- Filtreler tek satırda, grafiklerin üstünde; aşağıdaki her şeyi aynı dilime göre günceller. -->
+    <section class="filtreler" aria-label="Filtreler">
+      <label>Üniversite
+        <select id="universite"></select>
+      </label>
+      <label>Fakülte / yüksekokul
+        <select id="fakulte"></select>
+      </label>
+    </section>
+
+    <p id="durum-notu" class="not" hidden></p>
+
+    <!-- 1) Özet: tek büyük sayı (kadın oranı) + bölünmüş çubuk -->
+    <section class="kart" aria-labelledby="ozet-baslik">
+      <h2 id="ozet-baslik">Kadın akademisyen oranı</h2>
+      <p class="alt" id="ozet-kapsam"></p>
+      <div class="hero" id="hero"></div>
+      <p class="ikincil" id="ozet-alt"></p>
+      <div id="bolunmus" class="bolunmus"></div>
+      <div id="ozet-lejant"></div>
+    </section>
+
+    <!-- 2) Unvana göre -->
+    <section class="kart" aria-labelledby="unvan-baslik">
+      <h2 id="unvan-baslik">Unvana göre dağılım</h2>
+      <p class="alt">Her unvanda kadın ve erkeklerin payı.</p>
+      <div id="unvan-lejant"></div>
+      <div id="unvan-grafik"></div>
+      <details>
+        <summary>Tablo olarak göster</summary>
+        <div id="unvan-tablo" class="tablo-kap"></div>
+      </details>
+    </section>
+
+    <!-- 3) Fakülteye / bölüme göre -->
+    <section class="kart" aria-labelledby="birim-baslik">
+      <h2 id="birim-baslik"></h2>
+      <p class="alt" id="birim-alt"></p>
+      <div id="birim-grafik"></div>
+      <p class="ikincil kucuk" id="birim-gizli"></p>
+      <details>
+        <summary>Tablo olarak göster</summary>
+        <div id="birim-tablo" class="tablo-kap"></div>
+      </details>
+    </section>
+
+    <footer class="ikincil kucuk" id="kaynak-notu"></footer>
+  </div>
+
+  <div id="ipucu" class="ipucu" role="tooltip" hidden></div>
+
+  <script src="veri.js"></script>
+  <script src="uygulama.js"></script>
+</body>
+</html>

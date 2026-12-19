@@ -1,0 +1,160 @@
+/* Renkler: erkek = mavi, kadın = turuncu. Her grafikte aynı (renk, varlığı izler).
+   Koyu mod işletim sisteminin ayarına göre otomatik seçilir. */
+:root {
+  color-scheme: light dark;
+  --yuzey: #ffffff;
+  --sayfa: #f9f9f9;
+  --metin: #191919;
+  --ikincil: #666666;
+  --izgara: #e7e7e7;
+  --taban: #c2c2c2;
+  --kenar: rgba(11, 11, 11, 0.10);
+  --erkek: #257de0;
+  --kadin: #f47230;
+  --blok-yazi: #ffffff;
+  --etiket-genislik: 220px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --yuzey: #191919;
+    --sayfa: #0b0b0b;
+    --metin: #efefef;
+    --ikincil: #9c9c9c;
+    --izgara: #303030;
+    --taban: #474747;
+    --kenar: rgba(255, 255, 255, 0.10);
+    --erkek: #338ced;
+    --kadin: #e76624;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--sayfa);
+  color: var(--metin);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.4;
+}
+.kap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+.ikincil { color: var(--ikincil); }
+.kucuk { font-size: 13px; }
+:focus-visible { outline: 2px solid var(--metin); outline-offset: 2px; }
+
+/* Filtreler */
+.filtreler { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0 16px; }
+.filtreler label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ikincil); }
+select {
+  font: inherit; font-size: 15px; color: var(--metin); background: var(--yuzey);
+  border: 1px solid var(--taban); border-radius: 6px; padding: 8px 10px;
+  min-width: 260px; max-width: 100%;
+}
+.not {
+  margin: 0 0 16px; padding: 10px 12px; font-size: 13px; color: var(--ikincil);
+  border: 1px solid var(--kenar); border-radius: 8px; background: var(--yuzey);
+}
+
+/* Kartlar */
+.kart {
+  background: var(--yuzey); border: 1px solid var(--kenar);
+  border-radius: 12px; padding: 20px; margin-bottom: 16px;
+}
+.kart h2 { font-size: 16px; margin: 0 0 4px; }
+.kart .alt { font-size: 13px; color: var(--ikincil); margin: 0 0 16px; }
+.hero { font-size: 56px; font-weight: 600; line-height: 1.05; }
+
+/* Lejant */
+.lejant { display: flex; gap: 16px; font-size: 13px; color: var(--ikincil); margin: 10px 0 14px; }
+.lejant span { display: inline-flex; align-items: center; gap: 6px; }
+.lejant i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.kadin-renk { background: var(--kadin); }
+.erkek-renk { background: var(--erkek); }
+
+/* 1) Bölünmüş çubuk: tek bir bütünün iki parçası. Parçalar arası 2px boşluk. */
+.bolunmus { display: flex; gap: 2px; height: 28px; margin-top: 14px; }
+.blok {
+  display: flex; align-items: center; padding-left: 8px; min-width: 0;
+  border-radius: 4px; color: var(--blok-yazi); font-size: 13px; font-weight: 600;
+}
+.blok:first-child { border-radius: 0 4px 4px 0; }
+.blok.kadin, .parca.kadin { background: var(--kadin); }
+.blok.erkek, .parca.erkek { background: var(--erkek); }
+.blok:hover, .parca:hover { filter: brightness(1.08); }
+
+/* 2) Unvan grafiği: her satır %100 yığılmış çubuk */
+.u-satir { display: grid; grid-template-columns: var(--etiket-genislik) 1fr; align-items: center; gap: 12px; padding: 6px 0; }
+.u-etiket { display: flex; flex-direction: column; font-size: 14px; }
+.u-etiket small { font-size: 12px; color: var(--ikincil); }
+.u-cubuk { display: flex; gap: 2px; height: 24px; }
+.u-cubuk .bos { font-size: 13px; color: var(--ikincil); align-self: center; }
+.parca {
+  display: flex; align-items: center; padding-left: 8px; min-width: 0;
+  border-radius: 4px; color: var(--blok-yazi); font-size: 12px; font-weight: 600;
+}
+.parca:first-child { border-radius: 0 4px 4px 0; }
+
+/* 3) Birim grafiği: sıralı yatay çubuklar, 0-%100 ölçeği */
+.b-satir { display: grid; grid-template-columns: var(--etiket-genislik) 1fr; gap: 12px; align-items: stretch; }
+.b-etiket { font-size: 13px; align-self: center; padding: 3px 0; overflow-wrap: anywhere; }
+.b-etiket small { display: block; font-size: 12px; color: var(--ikincil); }
+.b-alan { padding-right: 52px; }
+.iz {
+  position: relative; height: 100%; min-height: 34px;
+  background-image:
+    linear-gradient(var(--izgara), var(--izgara)),
+    linear-gradient(var(--izgara), var(--izgara)),
+    linear-gradient(var(--izgara), var(--izgara));
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 50% 0, 100% 0;
+}
+.cubuk {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  height: 18px; background: var(--kadin); border-radius: 0 4px 4px 0;
+}
+.b-satir:hover .cubuk, .b-satir:focus-visible .cubuk { filter: brightness(1.1); }
+.deger {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+/* Ortalama çizgisi: 1,5px kesikli, ikincil metin renginde, çubukların üstünde */
+.ref { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--ikincil); }
+.ref-etiket {
+  position: absolute; top: 0; transform: translateX(-50%);
+  font-size: 12px; color: var(--ikincil); white-space: nowrap;
+}
+.ref-baslik .iz { min-height: 22px; background: none; }
+.eksen .iz { min-height: 20px; background: none; }
+.eksen .tik { position: absolute; top: 4px; font-size: 12px; color: var(--ikincil); }
+.eksen .iz::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--taban); }
+
+/* İpucu */
+.ipucu {
+  position: fixed; z-index: 10; pointer-events: none; min-width: 160px;
+  background: var(--yuzey); color: var(--metin);
+  border: 1px solid var(--kenar); border-radius: 8px; padding: 8px 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); font-size: 13px;
+}
+.ipucu-baslik { color: var(--ikincil); margin-bottom: 4px; }
+.ipucu-satir { display: flex; align-items: center; gap: 8px; }
+.ipucu-satir strong { font-weight: 600; }
+.ipucu-anahtar { width: 12px; height: 3px; border-radius: 2px; flex: none; }
+
+/* Tablo görünümü */
+details { margin-top: 14px; }
+summary { cursor: pointer; color: var(--ikincil); font-size: 13px; }
+.tablo-kap { overflow-x: auto; max-height: 420px; overflow-y: auto; margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--izgara); }
+th { color: var(--ikincil); font-weight: 600; position: sticky; top: 0; background: var(--yuzey); }
+th.sayi, td.sayi { text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { margin-top: 24px; }
+
+@media (max-width: 640px) {
+  :root { --etiket-genislik: 120px; }
+  .hero { font-size: 48px; }
+  select { min-width: 0; width: 100%; }
+  .filtreler label { width: 100%; }
+}

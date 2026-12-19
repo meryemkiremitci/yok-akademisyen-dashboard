@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.db
+*.log
+.DS_Store
+scripts/hata_ekrani.png
+scripts/*.png
+data/raw/_*.html
+
+# Robotun ürettiği veriler: repoya girmez, robot ve betikler yeniden üretir
+data/raw/*
+!data/raw/.gitkeep
+data/referans/*
+!data/referans/.gitkeep
+frontend/veri.js
