@@ -52,7 +52,7 @@ frontend/        Arayüz (HTML + JavaScript + CSS (grafikler kütüphanesiz, dü
 - [x] Robot ortamı kurulumu (Python + Playwright)
 - [x] Robot adım 1-3: rapora git, üniversite seç (doğrulamalı), raporu getir
 - [x] Robot adım 4: tek üniversite için Excel'i otomatik indir ve doğrula (3 kontrol: tek TOPLAM, satır toplamı = TOPLAM, T = E + K)
-- [ ] Robot: tüm üniversiteler
+- [x] Robot: tüm üniversiteler (`scripts/robot_5_tum_universiteler.py`; 205 üniversite, 1 boş: ANKA Teknoloji, portalda kayıtlı personel yok)
 - [ ] Temizleme betiği
 - [ ] API
 - [x] Arayüz ilk sürüm (`frontend/`): `scripts/frontend_veri_uret.py` → `frontend/veri.js`; `index.html` dosyasını çift tıklayarak aç. Şu an yalnızca Uludağ verisi var.
