@@ -15,6 +15,13 @@
 
     <!-- Filtreler tek satırda, grafiklerin üstünde; aşağıdaki her şeyi aynı dilime göre günceller. -->
     <section class="filtreler" aria-label="Filtreler">
+      <label>Kurum türü
+        <select id="tur"></select>
+      </label>
+      <label>Üniversite ara
+        <input type="search" id="ara" placeholder="Örn: uludag, odtu, bogazici" autocomplete="off">
+        <span class="ara-sonuc" id="ara-sonuc"></span>
+      </label>
       <label>Üniversite
         <select id="universite"></select>
       </label>
@@ -31,6 +38,7 @@
       <p class="alt" id="ozet-kapsam"></p>
       <div class="hero" id="hero"></div>
       <p class="ikincil" id="ozet-alt"></p>
+      <p class="uyari" id="ozet-not" hidden></p>
       <div id="bolunmus" class="bolunmus"></div>
       <div id="ozet-lejant"></div>
     </section>

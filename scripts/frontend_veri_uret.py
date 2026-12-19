@@ -16,6 +16,8 @@ CIKTI = PROJE / "frontend" / "veri.js"
 
 UNVANLAR = ["Profesör", "Doçent", "Doktor Öğretim Üyesi", "Öğretim Görevlisi", "Araştırma Görevlisi"]
 BELIRTILMEMIS = "(Belirtilmemiş)"
+# Enstitü, bazı yüksekokul vb. bölümlere ayrılmayan birimlerde Bölüm Adı boş geliyor.
+BOLUMSUZ = "(Doğrudan birime bağlı)"
 
 
 def excel_oku(yol):
@@ -28,7 +30,9 @@ def excel_oku(yol):
     kimlik.columns = ["universite", "tur", "fakulte", "bolum", "anabilim_dali"]
     # Bölümü olmayan birimler boş geliyor; gruplamada kaybolmasınlar diye etiketliyoruz.
     kimlik["fakulte"] = kimlik["fakulte"].fillna(BELIRTILMEMIS)
-    kimlik["bolum"] = kimlik["bolum"].fillna(BELIRTILMEMIS)
+    kimlik["bolum"] = kimlik["bolum"].fillna(BOLUMSUZ)
+    # Tür sütununda fazladan boşluk var ("VAKIF   MYO"); tek boşluğa indiriyoruz.
+    kimlik["tur"] = kimlik["tur"].astype(str).str.split().str.join(" ")
 
     # Excel'de sayılar metin; sayıya çeviriyoruz. 18 sütun = 6 grup x (E, K, T).
     sayilar = veri.iloc[:, 5:23].apply(pd.to_numeric)
@@ -77,10 +81,14 @@ def main():
         encoding="utf-8",
     )
 
+    toplam_e = toplam_k = 0
+    turler = {}
     for ad, u in universiteler.items():
-        e = sum(k["unvan"][x][0] for k in u["kayitlar"] for x in UNVANLAR)
-        kd = sum(k["unvan"][x][1] for k in u["kayitlar"] for x in UNVANLAR)
-        print(f"{ad}: {len(u['kayitlar'])} bölüm, toplam {e + kd} (kadın {kd}, erkek {e})")
+        toplam_e += sum(k["unvan"][x][0] for k in u["kayitlar"] for x in UNVANLAR)
+        toplam_k += sum(k["unvan"][x][1] for k in u["kayitlar"] for x in UNVANLAR)
+        turler[u["tur"]] = turler.get(u["tur"], 0) + 1
+    print(f"{len(universiteler)} kurum, toplam {toplam_e + toplam_k} (kadın {toplam_k}, erkek {toplam_e})")
+    print("Türler:", turler)
     print("Yazıldı:", CIKTI, f"({CIKTI.stat().st_size} bayt)")
 
 

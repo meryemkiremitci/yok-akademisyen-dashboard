@@ -45,7 +45,7 @@ h1 { font-size: 24px; margin: 0 0 4px; }
 /* Filtreler */
 .filtreler { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0 16px; }
 .filtreler label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ikincil); }
-select {
+select, input[type="search"] {
   font: inherit; font-size: 15px; color: var(--metin); background: var(--yuzey);
   border: 1px solid var(--taban); border-radius: 6px; padding: 8px 10px;
   min-width: 260px; max-width: 100%;
@@ -157,4 +157,10 @@ footer { margin-top: 24px; }
   .hero { font-size: 48px; }
   select { min-width: 0; width: 100%; }
   .filtreler label { width: 100%; }
+}
+
+.ara-sonuc { font-size: 12px; min-height: 1em; }
+.uyari {
+  margin: 8px 0 0; padding: 8px 10px; font-size: 13px; color: var(--ikincil);
+  border-left: 3px solid var(--taban); background: var(--sayfa); border-radius: 0 6px 6px 0;
 }

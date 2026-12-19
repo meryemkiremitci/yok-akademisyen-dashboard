@@ -25,6 +25,19 @@ function el(etiket, sinif, metin) {
 }
 const tr = (a, b) => a.localeCompare(b, "tr");
 
+// Kurum türleri: YÖK'ün yazdığı kod -> kullanıcıya görünen ad.
+const TUR_ADLARI = { "DEVLET": "Devlet üniversitesi", "VAKIF": "Vakıf üniversitesi", "VAKIF MYO": "Vakıf meslek yüksekokulu" };
+const turAdi = (t) => TUR_ADLARI[t] || t;
+const KUCUK_SECIM = 100;   // bundan az kişide yüzde uyarısı gösterilir
+
+// Arama için: küçük harfe çevir ve Türkçe harfleri sadeleştir ("ULUDAĞ" ve "uludag" eşleşsin).
+function katla(s) {
+  return s.toLocaleLowerCase("tr")
+    .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u")
+    .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
+    .replace(/[âä]/g, "a").replace(/î/g, "i").replace(/û/g, "u");
+}
+
 // --- Hesaplama ---------------------------------------------------------------
 // Kayıt listesini toplar: { E, K, unvan: { "Profesör": {E, K}, ... } }
 function topla(kayitlar) {
@@ -136,8 +149,13 @@ function oranYazisi(kadin, erkek) {
 // --- 1) Özet: büyük sayı + bölünmüş çubuk --------------------------------------
 function ozetCiz(t) {
   const toplam = t.E + t.K;
+  const tur = turAdi(VERI.universiteler[durum.universite].tur);
   document.getElementById("ozet-kapsam").textContent =
-    durum.fakulte === TUMU ? durum.universite : `${durum.universite} · ${durum.fakulte}`;
+    durum.fakulte === TUMU ? `${durum.universite} · ${tur}` : `${durum.universite} · ${durum.fakulte}`;
+  // Küçük seçimlerde bir kişi yüzdeyi birkaç puan oynatır; kullanıcı bunu bilsin.
+  const uyari = document.getElementById("ozet-not");
+  uyari.hidden = !(toplam >= ESIK && toplam < KUCUK_SECIM);
+  uyari.textContent = `Bu seçimde yalnızca ${tamSayi(toplam)} akademisyen var. Yüzdeler küçük sayılara dayanır: bir kişi oranı birkaç puan değiştirebilir.`;
   const hero = document.getElementById("hero");
   const alt = document.getElementById("ozet-alt");
   const cubuk = document.getElementById("bolunmus");
@@ -318,16 +336,59 @@ function fakulteSecenekleriniDoldur() {
   sel.value = durum.fakulte;
 }
 
-function baslat() {
-  const adlar = Object.keys(VERI.universiteler).sort(tr);
-  const universiteSel = document.getElementById("universite");
-  for (const ad of adlar) universiteSel.appendChild(new Option(ad, ad));
-  durum.universite = adlar[0];
-  universiteSel.value = durum.universite;
-  fakulteSecenekleriniDoldur();
+// Kısaltma: kelimelerin baş harfleri. "ORTA DOĞU TEKNİK ÜNİVERSİTESİ" -> "odtu", "İSTANBUL TEKNİK ÜNİVERSİTESİ" -> "itu".
+function kisaltma(ad) {
+  return katla(ad).split(/\s+/).filter(Boolean).map((k) => k[0]).join("");
+}
 
-  universiteSel.addEventListener("change", () => {
-    durum.universite = universiteSel.value;
+// Tür ve arama kutusuna göre üniversite listesini yeniden kurar.
+// Dönüş: eşleşme var mı. Seçili üniversite listede kalmıyorsa ilk eşleşmeye geçer ve yeniden çizer.
+function universiteSecenekleriniDoldur() {
+  const sel = document.getElementById("universite");
+  const sonuc = document.getElementById("ara-sonuc");
+  const aranan = katla(document.getElementById("ara").value.trim());
+  const tur = document.getElementById("tur").value;
+  const adlar = Object.keys(VERI.universiteler).sort(tr).filter((ad) =>
+    (tur === TUMU || VERI.universiteler[ad].tur === tur) && (katla(ad).includes(aranan) || (aranan.length >= 2 && kisaltma(ad).includes(aranan))));
+
+  sel.replaceChildren();
+  if (adlar.length === 0) {
+    sel.appendChild(new Option("Eşleşen kurum yok", ""));
+    sel.disabled = true;
+    sonuc.textContent = "0 eşleşme";
+    return false;
+  }
+  sel.disabled = false;
+  for (const ad of adlar) {
+    const etiket = VERI.universiteler[ad].tur === "VAKIF MYO" ? `${ad} (MYO)` : ad;
+    sel.appendChild(new Option(etiket, ad));
+  }
+  sonuc.textContent = `${adlar.length} kurum`;
+  if (adlar.includes(durum.universite)) {
+    sel.value = durum.universite;
+  } else {
+    durum.universite = adlar[0];
+    sel.value = adlar[0];
+    durum.fakulte = TUMU;
+    fakulteSecenekleriniDoldur();
+    ciz();
+  }
+  return true;
+}
+
+function baslat() {
+  // Tür seçenekleri verideki türlerden kurulur; sıra: devlet, vakıf, MYO.
+  const turSel = document.getElementById("tur");
+  const turler = new Set(Object.values(VERI.universiteler).map((u) => u.tur));
+  turSel.appendChild(new Option("Tümü", TUMU));
+  for (const t of Object.keys(TUR_ADLARI)) if (turler.has(t)) turSel.appendChild(new Option(turAdi(t), t));
+
+  universiteSecenekleriniDoldur();   // ilk çizim burada yapılır
+
+  turSel.addEventListener("change", universiteSecenekleriniDoldur);
+  document.getElementById("ara").addEventListener("input", universiteSecenekleriniDoldur);
+  document.getElementById("universite").addEventListener("change", (o) => {
+    durum.universite = o.target.value;
     durum.fakulte = TUMU;             // üniversite değişince fakülte filtresi sıfırlanır
     fakulteSecenekleriniDoldur();
     ciz();
@@ -337,15 +398,15 @@ function baslat() {
     ciz();
   });
 
-  if (adlar.length < 10) {
+  const adSayisi = Object.keys(VERI.universiteler).length;
+  if (adSayisi < 10) {
     const not = document.getElementById("durum-notu");
     not.hidden = false;
-    not.textContent = `Veri toplama sürüyor: şu an ${adlar.length} üniversite yüklü.`;
+    not.textContent = `Veri toplama sürüyor: şu an ${adSayisi} üniversite yüklü.`;
   }
   document.getElementById("kaynak-notu").textContent =
     `Kaynak: ${VERI.kaynak}, ${VERI.tarih} tarihli kayıtlar. Veriler üniversitelerin YÖKSİS kayıtlarına dayanır; ` +
     `üniversitelerin kendi kayıtlarından küçük farklar olabilir. ${ESIK}'ten az kişi içeren gruplarda dağılım gösterilmez.`;
-  ciz();
 }
 
 baslat();
