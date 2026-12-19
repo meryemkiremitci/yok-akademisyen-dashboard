@@ -54,6 +54,7 @@ frontend/        Arayüz (HTML + JavaScript + CSS (grafikler kütüphanesiz, dü
 - [x] Robot adım 4: tek üniversite için Excel'i otomatik indir ve doğrula (3 kontrol: tek TOPLAM, satır toplamı = TOPLAM, T = E + K)
 - [x] Robot: tüm üniversiteler (`scripts/robot_5_tum_universiteler.py`; 206 üniversite verisi + 1 boş: ANKA Teknoloji; listede toplam 207 ad, portalda kayıtlı personel yok)
 - [ ] Temizleme betiği
+- [x] YÖK Akademik link altyapısı: `scripts/yokakademik.py`, notlar `docs/yok-akademik-notlari.md` (üniversite kodlarını kaydetmek için betiği bir kez çalıştır)
 - [ ] API
 - [x] Arayüz ilk sürüm (`frontend/`): `scripts/frontend_veri_uret.py` → `frontend/veri.js`; `index.html` dosyasını çift tıklayarak aç. Şu an yalnızca Uludağ verisi var.
 - [x] Arayüz 2. sürüm: kurum türü filtresi (devlet/vakıf/MYO), arama kutusu (Türkçe harfe duyarsız, ODTÜ/İTÜ gibi kısaltmalar), küçük seçim uyarısı (<100 kişi), bölümsüz birimler "(Doğrudan birime bağlı)" etiketiyle
